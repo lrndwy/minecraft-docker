@@ -1,0 +1,24 @@
+version: "3.8"
+
+services:
+  minecraft:
+    image: itzg/minecraft-server
+    container_name: minecraft-server
+    ports:
+      - "${MC_PORT}:25565"
+    env_file:
+      - .env
+    environment:
+      EULA: "TRUE"
+      TYPE: "${MC_TYPE}"
+      VERSION: "${MC_VERSION}"
+      MEMORY: "${MC_MEMORY}"
+      MAX_PLAYERS: "${MC_MAX_PLAYERS}"
+      DIFFICULTY: "${MC_DIFFICULTY}"
+      MODE: "${MC_MODE}"
+      PVP: "${MC_PVP}"
+      ONLINE_MODE: "${MC_ONLINE_MODE}"
+      VIEW_DISTANCE: "${MC_VIEW_DISTANCE}"
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
